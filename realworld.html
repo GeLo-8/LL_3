@@ -1,0 +1,310 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Real-World Application - Dressmaking Tools</title>  
+    <!-- Font Awesome for Icons -->  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">  
+    <style>  
+        /* General Body Styling (Consistent with Homepage) */  
+        body {  
+            /* Animated Gradient Background with Navy Blue, Beige, and Light Blue */  
+            background: linear-gradient(135deg, #000080, #F5F5DC, #ADD8E6); /* Navy Blue, Beige, Light Blue */  
+            background-size: 400% 400%;  
+            animation: gradientAnimation 15s ease infinite;  display: flex;  
+        flex-direction: column;  
+        justify-content: center;  
+        align-items: center;  
+        min-height: 100vh;  
+        margin: 0;  
+        font-family: 'Times New Roman', Times, serif;  
+        font-size: clamp(12px, 1.2vw, 15px);  
+        color: #000080; /* Navy Blue for general text on gradient */  
+    }  
+
+    /* Keyframes for Gradient Animation */  
+    @keyframes gradientAnimation {  
+        0% {  
+            background-position: 0% 50%;  
+        }  
+        50% {  
+            background-position: 100% 50%;  
+        }  
+        100% {  
+            background-position: 0% 50%;  
+        }  
+    }  
+
+    /* Notebook Container (Consistent with Homepage) */  
+    .notebook {  
+        background-color: #F5F5DC; /* Beige color for notebook */  
+        border: 2px solid #000080; /* Navy Blue for border */  
+        width: 90%;  
+        max-width: 950px;  
+        height: 90vh;  
+        max-height: 700px;  
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);  
+        overflow: hidden;  
+        margin-bottom: 20px;  
+        border-radius: 5px;  
+        display: flex;  
+    }  
+
+    /* Spiral Binding (Consistent with Homepage) */  
+    .spiral {  
+        width: 5%;  
+        background-color: #ddd;  
+        display: flex;  
+        flex-direction: column;  
+        align-items: center;  
+        padding: 2% 0;  
+        box-sizing: border-box;  
+        flex-shrink: 0;  
+    }  
+
+    .spiral-ring {  
+        width: 60%;  
+        height: auto;  
+        aspect-ratio: 1 / 1;  
+        border-radius: 50%;  
+        background-color: #000080; /* Navy Blue for spiral rings */  
+        margin: 8% 0;  
+    }  
+
+    /* Main Content Area */  
+    .content-wrapper {  
+        flex: 1;  
+        display: flex;  
+        flex-direction: column;  
+        overflow: auto; /* Enable scrolling for content */  
+        padding: 20px; /* Added padding for content inside notebook */  
+        box-sizing: border-box;  
+    }  
+
+    /* Real-World Application Content Styling */  
+    #realworld-content h1 {  
+        font-size: clamp(24px, 4vw, 36px);  
+        color: #000080; /* Navy Blue for title */  
+        margin-bottom: 20px;  
+        text-align: center;  
+    }  
+
+    /* Accordion Styling */  
+    .accordion {  
+        background-color: #F5F5DC; /* Beige, notebook background */  
+        color: #000080; /* Navy Blue */  
+        cursor: pointer;  
+        padding: 18px;  
+        width: 100%;  
+        border: none;  
+        text-align: left;  
+        outline: none;  
+        font-size: clamp(14px, 1.5vw, 18px); /* Slightly larger for subtopics */  
+        transition: background-color 0.4s ease, color 0.4s ease;  
+        display: flex;  
+        align-items: center;  
+        border-bottom: 1px solid #000080; /* Navy Blue border */  
+        border-top: 1px solid #000080; /* Add top border for separation */  
+        margin-top: -1px; /* Overlap borders to prevent double thickness */  
+    }  
+
+    .accordion:first-of-type {  
+        border-top: none; /* No top border for the first accordion */  
+    }  
+
+    .accordion i {  
+        margin-right: 15px;  
+        width: 25px; /* Adjust icon width for better alignment */  
+        text-align: center;  
+    }  
+
+    /* "Pop and Light Up" Effect for Active/Hover */  
+    .active, .accordion:hover {  
+        background-color: #ADD8E6; /* Light Blue on active/hover */  
+        color: #000080; /* Navy Blue text */  
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle shadow for "pop" */  
+    }  
+
+    .panel {  
+        padding: 0 18px;  
+        background-color: white; /* White background for content */  
+        max-height: 0;  
+        overflow: hidden;  
+        transition: max-height 0.3s ease-out; /* Smooth transition */  
+        color: #333; /* Dark gray text for readability */  
+        border-bottom: 1px solid #ddd; /* Light border for panel */  
+    }  
+
+    .panel ul {  
+        list-style: none; /* Remove default bullets */  
+        padding-left: 20px; /* Add some left padding for the content */  
+    }  
+
+    .panel ul li {  
+        margin-bottom: 5px; /* Add some space between list items */  
+    }  
+
+    .panel ul li i {  
+        margin-right: 10px; /* Add space between icon and text */  
+        color: #000080; /* Navy Blue */  
+    }  
+
+    /* Navigation Links Styling (Consistent with Homepage) */  
+    .nav-links {  
+        width: 100%;  
+        margin-top: 20px; /* Add some space between content and nav links */  
+    }  
+
+    .nav-link-button {  
+        display: block;  
+        background-color: #ddd; /* Lighter background for buttons */  
+        color: #000080; /* Navy Blue for button text */  
+        padding: 18px;  
+        width: 100%;  
+        border: none;  
+        text-align: left;  
+        outline: none;  
+        transition: 0.4s;  
+        display: flex;  
+        align-items: center;  
+        font-family: 'Times New Roman', Times, serif;  
+        font-size: clamp(12px, 1.2vw, 15px);  
+        border-bottom: 1px solid #000080; /* Navy Blue for button border */  
+        text-decoration: none;  
+        box-sizing: border-box;  
+    }  
+
+    .nav-link-button i {  
+        margin-right: 10px;  
+        width: 20px;  
+        text-align: center;  
+    }  
+
+    .nav-link-button:hover {  
+        background-color: #ccc; /* Slightly darker background on hover */  
+    }  
+
+    /* Media Query for Smaller Screens (Mobile) */  
+    @media (max-width: 768px) {  
+        body {  
+            font-size: clamp(12px, 2.5vw, 15px);  
+        }  
+
+        .notebook {  
+            flex-direction: column;  
+            height: auto;  
+        }  
+
+        .spiral {  
+            width: 100%;  
+            flex-direction: row;  
+            justify-content: center;  
+            border-bottom: 1px solid black;  
+            padding: 10px 0;  
+        }  
+
+        .spiral-ring {  
+            margin: 0 5px;  
+            width: 12px;  
+            height: 12px;  
+        }  
+    }  
+
+    /* Footer (Consistent with Homepage) */  
+    .footer {  
+        margin-top: 20px;  
+        color: #000080; /* Navy Blue for footer text */  
+        font-size: clamp(10px, 1vw, 14px);  
+        text-align: center;  
+    }  
+</style>
+
+</head>  
+<body>  
+    <div class="notebook">  
+        <div class="spiral">  
+            <!-- Spiral rings for the notebook -->  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+            <div class="spiral-ring"></div>  
+        </div>  <div class="content-wrapper">  
+        <!-- Real-World Application Content -->  
+        <div id="realworld-content">  
+            <h1>Real-World Application</h1>  
+
+            <button class="accordion">  
+                <i class="fas fa-globe"></i> Examples of Application in Real Life  
+            </button>  
+            <div class="panel">  
+                <ul>  
+                    <li><i class="fas fa-check-circle"></i> Used daily by tailors, designers, and seamstresses to produce garments.</li>  
+                    <li><i class="fas fa-check-circle"></i> Essential in businesses such as fashion houses, tailoring shops, and textile industries.</li>  
+                    <li><i class="fas fa-check-circle"></i> Useful at home for clothing repair, personalized sewing, and small business opportunities.</li>  
+                </ul>  
+            </div>  
+
+            <button class="accordion">  
+                <i class="fas fa-graduation-cap"></i> Benefits in FCS  
+            </button>  
+            <div class="panel">  
+                <ul>  
+                    <li><i class="fas fa-shield-alt"></i> <b>Safety:</b> Promotes safe practices when handling sharp tools and machines.</li>  
+                    <li><i class="fas fa-lightbulb"></i> <b>Innovation:</b> Encourages creativity and innovation in garment design.</li>  
+                    <li><i class="fas fa-briefcase"></i> <b>Career Development:</b> Opens doors for careers in tailoring, fashion, and entrepreneurship.</li>  
+                </ul>  
+            </div>  
+        </div>  
+
+        <!-- Navigation Links (Consistent with Homepage) -->  
+        <div class="nav-links">  
+            <a href="index.html" class="nav-link-button">  
+                <i class="fas fa-home"></i> Home  
+            </a>  
+            <a href="overview.html" class="nav-link-button">  
+                <i class="fas fa-eye"></i> Overview  
+            </a>  
+            <a href="keypoints.html" class="nav-link-button">  
+                <i class="fas fa-key"></i> Keypoints  
+            </a>  
+            <a href="experience.html" class="nav-link-button">  
+                <i class="fas fa-star"></i> Experience 2  
+            </a>  
+        </div>  
+    </div>  
+</div>  
+
+<footer class="footer">  
+    &copy; 2025 Team Ace_Group 8  
+</footer>  
+
+<script>  
+    var acc = document.getElementsByClassName("accordion");  
+    var i;  
+
+    for (i = 0; i < acc.length; i++) {  
+        acc[i].addEventListener("click", function() {  
+            this.classList.toggle("active");  
+            var panel = this.nextElementSibling;  
+            if (panel.style.maxHeight) {  
+                panel.style.maxHeight = null;  
+            } else {  
+                panel.style.maxHeight = panel.scrollHeight + "px";  
+            }  
+        });  
+    }  
+</script>
+
+</body>  
+</html>  
